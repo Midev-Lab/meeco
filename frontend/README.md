@@ -1,75 +1,65 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Meeco AI 
 
-Currently, two official plugins are available:
+**Your voice. Your thoughts. Organized.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Meeco AI is an AI-powered voice productivity platform that transforms spoken thoughts and conversations into organized transcripts, smart summaries, and actionable notes, helping users capture ideas and stay productive.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Voice-to-Text:** Convert spoken words into readable text.
+- **AI-Powered Summaries:** Turn lengthy conversations into concise summaries.
+- **Smart Action Items:** Identify important tasks and follow-up points from conversations.
+- **Saved Sessions:** Keep recordings, transcripts, and notes organized for future reference.
+- **Responsive Design:** Enjoy a smooth experience across desktop, tablet, and mobile devices.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- React Router
+- Framer Motion
+- Magic UI
+- Lucide React
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Make sure you have Node.js and npm installed.
 
-```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
+Clone the repository:
 
-```
+```bash
+git clone 
+
+Navigate into the project directory:
+
+Install dependencies:
+
+```bash
+npm install
+
+Start the development server:
+
+```bash
+npm run dev
+
+Open the local URL provided by Vite in your browser.
+
+
+
+
+## Design
+Meeco AI features a modern dark interface with a purple accent palette, smooth animations, and clean layouts designed to provide a focused productivity experience.
+
+## Developer
+**Built by Shobby Digital**
+
+

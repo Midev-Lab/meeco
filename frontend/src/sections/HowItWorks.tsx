@@ -1,160 +1,77 @@
 
-import { useRef } from 'react'
-
-import {
-    Mic,
-    FileText,
-    WandSparkles,
-} from 'lucide-react'
-
-import { AnimatedBeam } from '@/components/ui/animated-beam'
-
 const steps = [
-    {
-        number: '01',
-        title: 'Record Your Voice',
-        description:
-            'Start recording your thoughts, meetings, or conversations directly from your browser using your microphone.',
-        Icon: Mic,
-    },
-    {
-        number: '02',
-        title: 'Get Your Transcript',
-        description:
-            'Meeco converts your spoken words into readable text, helping you capture every important detail.',
-        Icon: FileText,
-    },
-    {
-        number: '03',
-        title: 'Organize with AI',
-        description:
-            'Get AI-generated summaries and action items that help you understand your recordings and take action.',
-        Icon: WandSparkles,
-    },
+  {
+    number: '01',
+    title: 'Record your voice',
+    description:
+      'Speak your thoughts, meetings, or conversations directly into Meeco.',
+  },
+  {
+    number: '02',
+    title: 'Get your transcript',
+    description:
+      'Meeco turns your spoken words into clear, readable text.',
+  },
+  {
+    number: '03',
+    title: 'Organize with AI',
+    description:
+      'Get useful summaries and action items from your conversations.',
+  },
 ]
 
 const HowItWorks = () => {
-    const containerRef = useRef<HTMLDivElement>(null)
+  return (
+    <section
+      id="how-it-works"
+      className="bg-[var(--background)] px-5 py-24 md:py-32"
+    >
+      <div className="mx-auto max-w-[1100px]">
 
-    const firstStepRef = useRef<HTMLDivElement>(null)
-    const secondStepRef = useRef<HTMLDivElement>(null)
-    const thirdStepRef = useRef<HTMLDivElement>(null)
+        {/* Section Heading */}
+        <div className="mb-16 max-w-2xl">
+          <span className="mb-5 block font-[var(--font-body)] text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+            How it works
+          </span>
 
-    return (
-        <section
-            id="how-it-works"
-            className="relative overflow-hidden px-4 py-24 md:py-32"
-        >
-       
-            <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--color-primary)]/5 blur-[120px]" />
+          <h2 className="font-[var(--font-heading)] text-3xl font-semibold leading-tight tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
+            From voice to clarity,
+            <span className="block text-[var(--text-secondary)]">
+              in three simple steps.
+            </span>
+          </h2>
 
-            <div className="mx-auto max-w-[1100px]">
+          <p className="mt-6 max-w-xl font-[var(--font-body)] text-base leading-8 text-[var(--text-secondary)]">
+            Capture your thoughts, get your transcripts, and let Meeco
+            organize what matters.
+          </p>
+        </div>
 
-                {/* Section Heading */}
-                <div className="mx-auto mb-20 max-w-2xl text-center">
+        {/* Steps */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+          {steps.map((step) => (
+            <article
+              key={step.number}
+              className="border-t border-[var(--text-secondary)]/30 pt-6"
+            >
+              <span className="font-[var(--font-heading)] text-sm font-semibold text-[var(--text-secondary)]">
+                {step.number}
+              </span>
 
-                    <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
-                        Simple Process
-                    </span>
+              <h3 className="mt-8 font-[var(--font-heading)] text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                {step.title}
+              </h3>
 
-                    <h2 className="text-3xl font-bold leading-tight text-[var(--color-text)] [font-family:var(--font-heading)] sm:text-4xl md:text-5xl">
-                        How Meeco
-                        <span className="text-[var(--color-primary)]">
-                            {' '}works.
-                        </span>
-                    </h2>
+              <p className="mt-3 max-w-sm font-[var(--font-body)] text-sm leading-7 text-[var(--text-secondary)]">
+                {step.description}
+              </p>
+            </article>
+          ))}
+        </div>
 
-                    <p className="mt-5 text-base leading-8 text-[var(--color-text-muted)] md:text-lg">
-                        Turn your voice into organized information in three simple steps.
-                        No complicated process, just speak and let Meeco do the work.
-                    </p>
-
-                </div>
-
-              
-                <div
-                    ref={containerRef}
-                    className="relative grid gap-12 md:grid-cols-3 md:gap-8"
-                >
-
-                    {/* Animated Beam: Step 1 to Step 2 */}
-                    <AnimatedBeam
-                        containerRef={containerRef}
-                        fromRef={firstStepRef}
-                        toRef={secondStepRef}
-                        curvature={0}
-                        pathColor="#7C5CFF"
-                        pathWidth={2}
-                        pathOpacity={0.2}
-                        gradientStartColor="#7C5CFF"
-                        gradientStopColor="#A78BFA"
-                        duration={3}
-                        className="hidden md:block"
-                    />
-
-                   
-                    <AnimatedBeam
-                        containerRef={containerRef}
-                        fromRef={secondStepRef}
-                        toRef={thirdStepRef}
-                        curvature={0}
-                        pathColor="#7C5CFF"
-                        pathWidth={2}
-                        pathOpacity={0.2}
-                        gradientStartColor="#7C5CFF"
-                        gradientStopColor="#A78BFA"
-                        duration={3}
-                        delay={1}
-                        className="hidden md:block"
-                    />
-
-                    {steps.map((step, index) => {
-                        const Icon = step.Icon
-
-                        const stepRefs = [
-                            firstStepRef,
-                            secondStepRef,
-                            thirdStepRef,
-                        ]
-
-                        return (
-                            <div
-                                key={step.number}
-                                className="relative z-10 flex flex-col items-center text-center"
-                            >
-
-                                {/* Step Icon */}
-                                <div
-                                    ref={stepRefs[index]}
-                                    className="relative z-10 mb-7 flex h-20 w-20 items-center justify-center rounded-2xl border border-[var(--color-primary)]/30 bg-[var(--color-surface)] text-[var(--color-primary)] shadow-lg shadow-[var(--color-primary)]/10"
-                                >
-                                    <Icon size={30} strokeWidth={1.7} />
-                                </div>
-
-                                {/* Step Number */}
-                                <span className="mb-3 text-xs font-bold tracking-[0.2em] text-[var(--color-primary)]">
-                                    STEP {step.number}
-                                </span>
-
-                                {/* Title */}
-                                <h3 className="text-xl font-semibold text-[var(--color-text)] [font-family:var(--font-heading)]">
-                                    {step.title}
-                                </h3>
-
-                                {/* Description */}
-                                <p className="mt-4 max-w-sm text-sm leading-7 text-[var(--color-text-muted)]">
-                                    {step.description}
-                                </p>
-
-                            </div>
-                        )
-                    })}
-
-                </div>
-
-            </div>
-        </section>
-    )
+      </div>
+    </section>
+  )
 }
 
 export default HowItWorks

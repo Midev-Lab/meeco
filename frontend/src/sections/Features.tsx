@@ -1,112 +1,128 @@
 
 import {
-    AudioLines,
-    WandSparkles,
-    ListChecks,
-    FolderOpen,
+  AudioLines,
+  WandSparkles,
+  ListChecks,
+  FolderOpen,
+  ArrowUpRight,
 } from 'lucide-react'
 
-import { BentoCard, BentoGrid } from '@/components/ui/bento-grid'
-
 const features = [
-    {
-        name: 'Voice-to-Text',
-        description:
-            'Turn your spoken thoughts and conversations into clear, readable transcripts without the stress of manual typing.',
-        Icon: AudioLines,
-        className: 'col-span-3 lg:col-span-2',
-        background: (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#7C5CFF]/20 via-transparent to-transparent">
-                <div className="absolute right-8 top-8 flex h-28 items-center gap-1">
-                    {Array.from({ length: 24 }).map((_, index) => (
-                        <span
-                            key={index}
-                            className="w-1 rounded-full bg-[#7C5CFF]/60"
-                            style={{
-                                height: `${15 + Math.abs(Math.sin(index * 0.7)) * 65}px`,
-                            }}
-                        />
-                    ))}
-                </div>
-            </div>
-        ),
-    },
-    {
-        name: 'AI-Powered Summaries',
-        description:
-            'Get concise summaries of your recordings and understand the important points quickly.',
-        Icon: WandSparkles,
-        className: 'col-span-3 lg:col-span-1',
-        background: (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#38BDF8]/15 to-transparent" />
-        ),
-    },
-    {
-        name: 'Smart Action Items',
-        description:
-            'Identify important tasks, decisions, and next steps from your conversations.',
-        Icon: ListChecks,
-        className: 'col-span-3 lg:col-span-1',
-        background: (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#34D399]/15 to-transparent" />
-        ),
-    },
-    {
-        name: 'Saved Sessions',
-        description:
-            'Keep your recordings and transcripts organized in one place and revisit them whenever you need.',
-        Icon: FolderOpen,
-        className: 'col-span-3 lg:col-span-2',
-        background: (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#A78BFA]/20 to-transparent" />
-        ),
-    },
+  {
+    number: '01',
+    name: 'Voice-to-Text',
+    description:
+      'Turn your spoken thoughts and conversations into clear, readable transcripts without the stress of manual typing.',
+    Icon: AudioLines,
+  },
+  {
+    number: '02',
+    name: 'AI-Powered Summaries',
+    description:
+      'Get concise summaries of your recordings and understand the important points quickly.',
+    Icon: WandSparkles,
+  },
+  {
+    number: '03',
+    name: 'Smart Action Items',
+    description:
+      'Identify important tasks, decisions, and next steps from your conversations.',
+    Icon: ListChecks,
+  },
+  {
+    number: '04',
+    name: 'Saved Sessions',
+    description:
+      'Keep your recordings and transcripts organized in one place and revisit them whenever you need.',
+    Icon: FolderOpen,
+  },
 ]
 
 const Features = () => {
-    return (
-        <section
-            id="features"
-            className="relative px-4 py-24 md:py-32"
-        >
-            <div className="mx-auto max-w-[1100px]">
+  return (
+    <section
+      id="features"
+      className="bg-[var(--surface)] px-5 py-24 md:py-32"
+    >
+      <div className="mx-auto max-w-[1100px]">
 
-              
-                <div className="mx-auto mb-16 max-w-2xl text-center">
+        {/* Section Heading */}
+        <div className="mb-16 max-w-2xl">
+          <span className="mb-5 block font-[var(--font-body)] text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+            Features
+          </span>
 
-                    <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
-                        What Meeco Offers
-                    </span>
+          <h2 className="font-[var(--font-heading)] text-3xl leading-tight font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
+            Everything worth keeping,
+            <span className="block text-[var(--text-secondary)]">
+              all in one place.
+            </span>
+          </h2>
 
-                    <h2 className="text-3xl font-bold leading-tight text-[var(--color-text)] [font-family:var(--font-heading)] sm:text-4xl md:text-5xl">
-                        Everything you need to
-                        <span className="text-[var(--color-primary)]">
-                            {' '}stay organized.
-                        </span>
-                    </h2>
+          <p className="mt-6 max-w-xl font-[var(--font-body)] text-base leading-8 text-[var(--text-secondary)]">
+            Meeco turns your voice conversations into transcripts,
+            summaries, actionable tasks and organized sessions.
+          </p>
+        </div>
 
-                    <p className="mt-5 text-base leading-8 text-[var(--color-text-muted)] md:text-lg">
-                        From capturing your thoughts to organizing your ideas,
-                        Meeco gives you the tools to turn conversations into meaningful work.
-                    </p>
+        {/* Feature Cards */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {features.map((feature) => {
+            const Icon = feature.Icon
 
+            return (
+              <article
+                key={feature.number}
+                className="group flex min-h-[250px] flex-col justify-between rounded-2xl border border-[var(--text-secondary)]/25 bg-[var(--background)] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)]/40 sm:p-9"
+              >
+                {/* Card Top */}
+                <div className="flex items-start justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--text-light)] transition-transform duration-300 group-hover:scale-105">
+                    <Icon size={22} strokeWidth={1.8} />
+                  </div>
+
+                  <span className="font-[var(--font-heading)] text-sm font-semibold text-[var(--text-secondary)]/60">
+                    {feature.number}
+                  </span>
                 </div>
 
-               
-                <BentoGrid className="auto-rows-[22rem] lg:grid-cols-3">
+                {/* Card Content */}
+                <div className="mt-12 flex items-end justify-between gap-5">
+                  <div className="max-w-md">
+                    <h3 className="font-[var(--font-heading)] text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                      {feature.name}
+                    </h3>
 
-                    {features.map((feature) => (
-                        <BentoCard
-                            key={feature.name}
-                            {...feature}
-                        />
-                    ))}
+                    <p className="mt-3 font-[var(--font-body)] text-sm leading-7 text-[var(--text-secondary)] sm:text-base">
+                      {feature.description}
+                    </p>
+                  </div>
 
-                </BentoGrid>
+                  <ArrowUpRight
+                    size={20}
+                    className="mb-1 shrink-0 text-[var(--text-secondary)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                  />
+                </div>
+              </article>
+            )
+          })}
+        </div>
 
-            </div>
-        </section>
-    )
+        {/* Bottom Note */}
+        <div className="mt-10 flex items-center justify-center gap-3 text-center">
+          <span className="font-[var(--font-body)] text-sm text-[var(--text-secondary)]">
+            Your voice, your ideas, all in one place.
+          </span>
+
+          <ArrowUpRight
+            size={16}
+            className="text-[var(--text-secondary)]"
+          />
+        </div>
+
+      </div>
+    </section>
+  )
 }
 
 export default Features
